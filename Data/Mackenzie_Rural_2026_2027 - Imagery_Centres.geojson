@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "Mackenzie_Rural_2026_2027 - Imagery_Centres",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"xy_coordinate_resolution": 1e-15,
+"features": [
+{ "type": "Feature", "properties": { "Project": "PGRMAC", "Proj_Name": "Mackenzie Rural Imagery 26-27", "SN_No": null, "Survey_Typ": "Imagery", "OrthoGSD_m": "0.20" }, "geometry": { "type": "Point", "coordinates": [ 170.397940918405737, -43.988698277753954 ] } }
+]
+}

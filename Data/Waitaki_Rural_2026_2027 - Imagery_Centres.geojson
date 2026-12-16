@@ -1,0 +1,30 @@
+{
+    "type": "FeatureCollection",
+    "name": "Waitaki_Rural_2026_2027 - Imagery_Centres",
+    "crs": {
+        "type": "name",
+        "properties": {
+            "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+        }
+    },
+    "xy_coordinate_resolution": 1e-15,
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "Project": "PGRMWAI",
+                "Proj_Name": "Waimate Rural Imagery 26-27",
+                "SN_No": null,
+                "Survey_Typ": "Imagery",
+                "OrthoGSD_m": "0.20"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    169.969468983132714,
+                    -44.495807683556421
+                ]
+            }
+        }
+    ]
+}
