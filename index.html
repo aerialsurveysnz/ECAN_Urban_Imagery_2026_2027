@@ -919,7 +919,389 @@
   map.on('mouseleave', 'PCentre7', () => { map.getCanvas().style.cursor = ''; });
 });
 
+    map.on('load', function () {
+      // Add your sources and layers here...
+
+      map.addSource('ProjectArea8', {
+        type: 'geojson',
+        data: 'Data/Christchurch_Urban_2026_2027 - Project_Area.geojson'
+      });
+
+      map.addLayer({
+        id: 'ProjectLayer8',
+        type: 'fill',
+        source: 'ProjectArea8',
+        paint: {
+          'fill-color': '#fcd303',
+          'fill-opacity': 0.5,
+          'fill-outline-color': '#fcd303'
+        }
+      });
+      map.addLayer({
+    id: 'ProjectLayer8-Border',
+    type: 'line',
+    source: 'ProjectArea8',
+    paint: {
+        'line-color': '#fcd303',
+        'line-width': 2,
+        'line-opacity': 1
+        }
+      });
+
+      map.addSource('CoverageSource8', {
+        type: 'geojson',
+        data: 'Data/Christchurch_Urban_2026_2027 - Captured_Area.geojson'
+      });
+
+      map.addLayer({
+        id: 'CoverageLayer8',
+        type: 'fill',
+        source: 'CoverageSource8',
+        paint: {
+          'fill-color': '#FF0000',
+          'fill-opacity': 0.0
+        }
+      });
+
+      map.addSource('ProjectCentre8', {
+        type: 'geojson',
+        data: 'Data/Christchurch_Urban_2026_2027 - Imagery_Centres.geojson'
+      });
+
+      map.addLayer({
+        id: 'PCentre8',
+        type: 'circle',
+        source: 'ProjectCentre8',
+      paint: {
+        'circle-radius': ['step', ['zoom'], 3, 5, 3, 10, 10],
+        'circle-color': 'white'
+      }
+      });
+  // 🔹 Helper: always opens progress.html for hard-coded projectRef
+  function openProgressPopup({ coordinates, descriptionHTML}) {
+    const projectRef = "PGRM3295-Tim"; // <-- Hard-coded here
+    
+   // const fullContent = document.createElement('div');
+
+// Outer container for popup
+  const fullContent = document.createElement('div');
+  fullContent.style.display = 'flex';
+  fullContent.style.flexDirection = 'row';
+  fullContent.style.gap = '10px';     // spacing between left and right
+  fullContent.style.alignItems = 'flex-start';
+
+  // Left column (description text)
+  const desc = document.createElement('div');
+  desc.innerHTML = descriptionHTML;
+  desc.style.maxWidth = '300px';   // keep it tidy
+  fullContent.appendChild(desc);
+
+    const frame = document.createElement('iframe');
+    frame.src = 'progress.html?ref=' + encodeURIComponent(projectRef) + '&t=' + Date.now();
+    frame.style.width = '600px';
+    frame.style.height = '240px';
+    frame.style.border = '0';
+    fullContent.appendChild(frame);
+
+    const popup = new mapboxgl.Popup({ closeOnClick: true, maxWidth: '800px'})
+      .setLngLat(coordinates)
+      .setDOMContent(fullContent)
+      .addTo(map);
+
+    popup.on('close', () => {
+      try { frame.src = 'about:blank'; } catch {}
+      frame.remove();
+    });
+  }
+
+  // 🔹 Click handler
+  map.on('click','ProjectLayer8', function (e) {
+ const featuresPCentre  = map.queryRenderedFeatures({ layers: ['PCentre8'] });
+  const featuresCoverage = map.queryRenderedFeatures({ layers: ['CoverageLayer8'] });
+  const featuresProject  = map.queryRenderedFeatures({ layers: ['ProjectLayer8'] });
+
+    if (featuresPCentre.length > 0 && featuresProject.length > 0) {
+      const featurePCentre = featuresPCentre[0];
+      const featureProject = featuresProject[0];
+      const featureCoverage = featuresCoverage[0];
+
+      const coordinates = featurePCentre.geometry.coordinates.slice();
+
+
+      const description =
+        "<span style='color:#7FBA00;font-size:14px;'><b>" + featurePCentre.properties.Proj_Name + "</b></span><br>" +
+        "<span style='color: black;'><b>Project Code: </b>" + featurePCentre.properties.Project + "</br>" +
+        "<b>Survey Type: </b>" + featurePCentre.properties.Survey_Typ + "<br>" +
+        // "<b>Sun Angle: </b> 40 Degrees<br>" +
+         "<b>Imagery GSD: </b>" + featurePCentre.properties.OrthoGSD_m + "<br>" +
+         "<b>Area: </b>" + (featureProject.properties.Area).toLocaleString() + " km²<br>" +
+         "<b>Captured Area: </b>" + (featureCoverage.properties.Area).toLocaleString() + " km²<br>" +
+        "<b>Coverage To Date: </b>" + featureCoverage.properties.Percentage_Coverage + "%<br>";
+
+      openProgressPopup({ coordinates, descriptionHTML: description });
+    }
+  });
+
+  // 🔹 Cursor feedback
+  map.on('mouseenter', 'PCentre8', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'PCentre8', () => { map.getCanvas().style.cursor = ''; });
+});
  
+    map.on('load', function () {
+      // Add your sources and layers here...
+
+      map.addSource('ProjectArea9', {
+        type: 'geojson',
+        data: 'Data/ChristchurchCBD_Urban_2026_2027 - Project_Area.geojson'
+      });
+
+      map.addLayer({
+        id: 'ProjectLayer9',
+        type: 'fill',
+        source: 'ProjectArea9',
+        paint: {
+          'fill-color': '#f774e6',
+          'fill-opacity': 0.5,
+          'fill-outline-color': '#f774e6'
+        }
+      });
+      map.addLayer({
+    id: 'ProjectLayer9-Border',
+    type: 'line',
+    source: 'ProjectArea9',
+    paint: {
+        'line-color': '#f774e6',
+        'line-width': 2,
+        'line-opacity': 1
+        }
+      });
+
+      map.addSource('CoverageSource9', {
+        type: 'geojson',
+        data: 'Data/ChristchurchCBD_Urban_2026_2027 - Captured_Area.geojson'
+      });
+
+      map.addLayer({
+        id: 'CoverageLayer9',
+        type: 'fill',
+        source: 'CoverageSource9',
+        paint: {
+          'fill-color': '#FF0000',
+          'fill-opacity': 0.0
+        }
+      });
+
+      map.addSource('ProjectCentre9', {
+        type: 'geojson',
+        data: 'Data/ChristchurchCBD_Urban_2026_2027 - Imagery_Centres.geojson'
+      });
+
+      map.addLayer({
+        id: 'PCentre9',
+        type: 'circle',
+        source: 'ProjectCentre9',
+      paint: {
+        'circle-radius': ['step', ['zoom'], 3, 5, 3, 10, 10],
+        'circle-color': 'white'
+      }
+      });
+  // 🔹 Helper: always opens progress.html for hard-coded projectRef
+  function openProgressPopup({ coordinates, descriptionHTML}) {
+    const projectRef = "PGRM3295-Tim"; // <-- Hard-coded here
+    
+   // const fullContent = document.createElement('div');
+
+// Outer container for popup
+  const fullContent = document.createElement('div');
+  fullContent.style.display = 'flex';
+  fullContent.style.flexDirection = 'row';
+  fullContent.style.gap = '10px';     // spacing between left and right
+  fullContent.style.alignItems = 'flex-start';
+
+  // Left column (description text)
+  const desc = document.createElement('div');
+  desc.innerHTML = descriptionHTML;
+  desc.style.maxWidth = '300px';   // keep it tidy
+  fullContent.appendChild(desc);
+
+    const frame = document.createElement('iframe');
+    frame.src = 'progress.html?ref=' + encodeURIComponent(projectRef) + '&t=' + Date.now();
+    frame.style.width = '600px';
+    frame.style.height = '240px';
+    frame.style.border = '0';
+    fullContent.appendChild(frame);
+
+    const popup = new mapboxgl.Popup({ closeOnClick: true, maxWidth: '800px'})
+      .setLngLat(coordinates)
+      .setDOMContent(fullContent)
+      .addTo(map);
+
+    popup.on('close', () => {
+      try { frame.src = 'about:blank'; } catch {}
+      frame.remove();
+    });
+  }
+
+  // 🔹 Click handler
+  map.on('click','ProjectLayer9', function (e) {
+ const featuresPCentre  = map.queryRenderedFeatures({ layers: ['PCentre9'] });
+  const featuresCoverage = map.queryRenderedFeatures({ layers: ['CoverageLayer9'] });
+  const featuresProject  = map.queryRenderedFeatures({ layers: ['ProjectLayer9'] });
+
+    if (featuresPCentre.length > 0 && featuresProject.length > 0) {
+      const featurePCentre = featuresPCentre[0];
+      const featureProject = featuresProject[0];
+      const featureCoverage = featuresCoverage[0];
+
+      const coordinates = featurePCentre.geometry.coordinates.slice();
+
+
+      const description =
+        "<span style='color:#7FBA00;font-size:14px;'><b>" + featurePCentre.properties.Proj_Name + "</b></span><br>" +
+        "<span style='color: black;'><b>Project Code: </b>" + featurePCentre.properties.Project + "</br>" +
+        "<b>Survey Type: </b>" + featurePCentre.properties.Survey_Typ + "<br>" +
+        // "<b>Sun Angle: </b> 40 Degrees<br>" +
+         "<b>Imagery GSD: </b>" + featurePCentre.properties.OrthoGSD_m + "<br>" +
+         "<b>Area: </b>" + (featureProject.properties.Area).toLocaleString() + " km²<br>" +
+         "<b>Captured Area: </b>" + (featureCoverage.properties.Area).toLocaleString() + " km²<br>" +
+        "<b>Coverage To Date: </b>" + featureCoverage.properties.Percentage_Coverage + "%<br>";
+
+      openProgressPopup({ coordinates, descriptionHTML: description });
+    }
+  });
+
+  // 🔹 Cursor feedback
+  map.on('mouseenter', 'PCentre9', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'PCentre9', () => { map.getCanvas().style.cursor = ''; });
+});
+
+    map.on('load', function () {
+      // Add your sources and layers here...
+
+      map.addSource('ProjectArea10', {
+        type: 'geojson',
+        data: 'Data/Hurunui_Urban_2026_2027 - Project_Area.geojson'
+      });
+
+      map.addLayer({
+        id: 'ProjectLayer10',
+        type: 'fill',
+        source: 'ProjectArea10',
+        paint: {
+          'fill-color': '#c636ff',
+          'fill-opacity': 0.5,
+          'fill-outline-color': '#c636ff'
+        }
+      });
+      map.addLayer({
+    id: 'ProjectLayer10-Border',
+    type: 'line',
+    source: 'ProjectArea10',
+    paint: {
+        'line-color': '#c636ff',
+        'line-width': 2,
+        'line-opacity': 1
+        }
+      });
+
+      map.addSource('CoverageSource10', {
+        type: 'geojson',
+        data: 'Data/Hurunui_Urban_2026_2027 - Captured_Area.geojson'
+      });
+
+      map.addLayer({
+        id: 'CoverageLayer10',
+        type: 'fill',
+        source: 'CoverageSource10',
+        paint: {
+          'fill-color': '#FF0000',
+          'fill-opacity': 0.0
+        }
+      });
+
+      map.addSource('ProjectCentre10', {
+        type: 'geojson',
+        data: 'Data/Hurunui_Urban_2026_2027 - Imagery_Centres.geojson'
+      });
+
+      map.addLayer({
+        id: 'PCentre10',
+        type: 'circle',
+        source: 'ProjectCentre10',
+      paint: {
+        'circle-radius': ['step', ['zoom'], 3, 5, 3, 10, 10],
+        'circle-color': 'white'
+      }
+      });
+  // 🔹 Helper: always opens progress.html for hard-coded projectRef
+  function openProgressPopup({ coordinates, descriptionHTML}) {
+    const projectRef = "PGRM3295-Tim"; // <-- Hard-coded here
+    
+   // const fullContent = document.createElement('div');
+
+// Outer container for popup
+  const fullContent = document.createElement('div');
+  fullContent.style.display = 'flex';
+  fullContent.style.flexDirection = 'row';
+  fullContent.style.gap = '10px';     // spacing between left and right
+  fullContent.style.alignItems = 'flex-start';
+
+  // Left column (description text)
+  const desc = document.createElement('div');
+  desc.innerHTML = descriptionHTML;
+  desc.style.maxWidth = '300px';   // keep it tidy
+  fullContent.appendChild(desc);
+
+    const frame = document.createElement('iframe');
+    frame.src = 'progress.html?ref=' + encodeURIComponent(projectRef) + '&t=' + Date.now();
+    frame.style.width = '600px';
+    frame.style.height = '240px';
+    frame.style.border = '0';
+    fullContent.appendChild(frame);
+
+    const popup = new mapboxgl.Popup({ closeOnClick: true, maxWidth: '800px'})
+      .setLngLat(coordinates)
+      .setDOMContent(fullContent)
+      .addTo(map);
+
+    popup.on('close', () => {
+      try { frame.src = 'about:blank'; } catch {}
+      frame.remove();
+    });
+  }
+
+  // 🔹 Click handler
+  map.on('click','ProjectLayer10', function (e) {
+ const featuresPCentre  = map.queryRenderedFeatures({ layers: ['PCentre10'] });
+  const featuresCoverage = map.queryRenderedFeatures({ layers: ['CoverageLayer10'] });
+  const featuresProject  = map.queryRenderedFeatures({ layers: ['ProjectLayer10'] });
+
+    if (featuresPCentre.length > 0 && featuresProject.length > 0) {
+      const featurePCentre = featuresPCentre[0];
+      const featureProject = featuresProject[0];
+      const featureCoverage = featuresCoverage[0];
+
+      const coordinates = featurePCentre.geometry.coordinates.slice();
+
+
+      const description =
+        "<span style='color:#7FBA00;font-size:14px;'><b>" + featurePCentre.properties.Proj_Name + "</b></span><br>" +
+        "<span style='color: black;'><b>Project Code: </b>" + featurePCentre.properties.Project + "</br>" +
+        "<b>Survey Type: </b>" + featurePCentre.properties.Survey_Typ + "<br>" +
+        // "<b>Sun Angle: </b> 40 Degrees<br>" +
+         "<b>Imagery GSD: </b>" + featurePCentre.properties.OrthoGSD_m + "<br>" +
+         "<b>Area: </b>" + (featureProject.properties.Area).toLocaleString() + " km²<br>" +
+         "<b>Captured Area: </b>" + (featureCoverage.properties.Area).toLocaleString() + " km²<br>" +
+        "<b>Coverage To Date: </b>" + featureCoverage.properties.Percentage_Coverage + "%<br>";
+
+      openProgressPopup({ coordinates, descriptionHTML: description });
+    }
+  });
+
+  // 🔹 Cursor feedback
+  map.on('mouseenter', 'PCentre10', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'PCentre10', () => { map.getCanvas().style.cursor = ''; });
+});
   </script>
 </body>
 </html>
